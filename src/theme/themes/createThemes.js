@@ -295,6 +295,24 @@ const defaultThemes = [
       'c-badge-tertiary': 'var(c-primary-light-100)',
     },
   },
+  {
+    id: 'qishui',
+    name: '汽水音乐',
+    isDark: false,
+    config: {
+      primary: 'rgb(255, 94, 72)',
+      font: 'rgb(33, 33, 33)',
+      'c-app-background': 'rgb(248, 248, 250)',
+      'c-main-background': 'rgba(255, 255, 255, 1)',
+      'bg-image': '',
+      'bg-image-position': 'center',
+      'bg-image-size': 'cover',
+
+      'c-badge-primary': 'var(c-primary)',
+      'c-badge-secondary': '#ff9a76',
+      'c-badge-tertiary': '#ffd166',
+    },
+  },
 ]
 
 const themes = defaultThemes.map(({ config: { primary, font, ...extInfo }, ...themeInfo }) => {

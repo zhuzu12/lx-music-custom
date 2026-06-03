@@ -4,7 +4,6 @@ import Search from '../Views/Search'
 import SongList from '../Views/SongList'
 import Mylist from '../Views/Mylist'
 import Leaderboard from '../Views/Leaderboard'
-import Setting from '../Views/Setting'
 import commonState, { type InitState as CommonState } from '@/store/common/state'
 import { createStyle } from '@/utils/tools'
 import PagerView, { type PageScrollStateChangedNativeEvent, type PagerViewOnPageSelectedEvent } from 'react-native-pager-view'
@@ -25,9 +24,9 @@ const SearchPage = () => {
     const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
       currentId = id
       if (id == 'nav_search') {
-        requestAnimationFrame(() => {
-          setVisible(true)
-        })
+        requestAnimationFrame(() => { setVisible(true) })
+      } else {
+        setVisible(false)
       }
     }
     const handleHide = () => {
@@ -41,7 +40,6 @@ const SearchPage = () => {
     global.state_event.on('themeUpdated', handleHide)
     global.state_event.on('languageChanged', handleHide)
     global.state_event.on('configUpdated', handleConfigUpdated)
-
     return () => {
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
@@ -49,9 +47,9 @@ const SearchPage = () => {
       global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
-
   return visible ? component : null
 }
+
 const SongListPage = () => {
   const [visible, setVisible] = useState(commonState.navActiveId == 'nav_songlist')
   const component = useMemo(() => <SongList />, [])
@@ -60,9 +58,9 @@ const SongListPage = () => {
     const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
       currentId = id
       if (id == 'nav_songlist') {
-        requestAnimationFrame(() => {
-          setVisible(true)
-        })
+        requestAnimationFrame(() => { setVisible(true) })
+      } else {
+        setVisible(false)
       }
     }
     const handleHide = () => {
@@ -76,18 +74,16 @@ const SongListPage = () => {
     global.state_event.on('themeUpdated', handleHide)
     global.state_event.on('languageChanged', handleHide)
     global.state_event.on('configUpdated', handleConfigUpdated)
-
     return () => {
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
       global.state_event.off('languageChanged', handleHide)
-      global.state_event.on('configUpdated', handleConfigUpdated)
+      global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
-
   return visible ? component : null
-  // return activeId == 1 || activeId == 0  ? SongList : null
 }
+
 const LeaderboardPage = () => {
   const [visible, setVisible] = useState(commonState.navActiveId == 'nav_top')
   const component = useMemo(() => <Leaderboard />, [])
@@ -96,9 +92,9 @@ const LeaderboardPage = () => {
     const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
       currentId = id
       if (id == 'nav_top') {
-        requestAnimationFrame(() => {
-          setVisible(true)
-        })
+        requestAnimationFrame(() => { setVisible(true) })
+      } else {
+        setVisible(false)
       }
     }
     const handleHide = () => {
@@ -112,17 +108,16 @@ const LeaderboardPage = () => {
     global.state_event.on('themeUpdated', handleHide)
     global.state_event.on('languageChanged', handleHide)
     global.state_event.on('configUpdated', handleConfigUpdated)
-
     return () => {
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
       global.state_event.off('languageChanged', handleHide)
-      global.state_event.on('configUpdated', handleConfigUpdated)
+      global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
-
   return visible ? component : null
 }
+
 const MylistPage = () => {
   const [visible, setVisible] = useState(commonState.navActiveId == 'nav_love')
   const component = useMemo(() => <Mylist />, [])
@@ -131,9 +126,9 @@ const MylistPage = () => {
     const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
       currentId = id
       if (id == 'nav_love') {
-        requestAnimationFrame(() => {
-          setVisible(true)
-        })
+        requestAnimationFrame(() => { setVisible(true) })
+      } else {
+        setVisible(false)
       }
     }
     const handleHide = () => {
@@ -147,32 +142,11 @@ const MylistPage = () => {
     global.state_event.on('themeUpdated', handleHide)
     global.state_event.on('languageChanged', handleHide)
     global.state_event.on('configUpdated', handleConfigUpdated)
-
     return () => {
       global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
       global.state_event.off('themeUpdated', handleHide)
       global.state_event.off('languageChanged', handleHide)
-      global.state_event.on('configUpdated', handleConfigUpdated)
-    }
-  }, [])
-
-  return visible ? component : null
-}
-const SettingPage = () => {
-  const [visible, setVisible] = useState(commonState.navActiveId == 'nav_setting')
-  const component = useMemo(() => <Setting />, [])
-  useEffect(() => {
-    const handleNavIdUpdate = (id: CommonState['navActiveId']) => {
-      if (id == 'nav_setting') {
-        requestAnimationFrame(() => {
-          setVisible(true)
-        })
-      }
-    }
-    global.state_event.on('navActiveIdUpdated', handleNavIdUpdate)
-
-    return () => {
-      global.state_event.off('navActiveIdUpdated', handleNavIdUpdate)
+      global.state_event.off('configUpdated', handleConfigUpdated)
     }
   }, [])
   return visible ? component : null
@@ -183,69 +157,36 @@ const viewMap = {
   nav_songlist: 1,
   nav_top: 2,
   nav_love: 3,
-  nav_setting: 4,
 }
 const indexMap = [
   'nav_search',
   'nav_songlist',
   'nav_top',
   'nav_love',
-  'nav_setting',
 ] as const
 
 const Main = () => {
   const pagerViewRef = useRef<ComponentRef<typeof PagerView>>(null)
-  let activeIndexRef = useRef(viewMap[commonState.navActiveId])
-  // const isScrollingRef = useRef(false)
-  // const scrollPositionRef = useRef(-1)
-
-  // const handlePageScroll = useCallback(({ nativeEvent }) => {
-  //   console.log(nativeEvent.offset, activeIndexRef.current)
-  //   // if (activeIndexRef.current == -1) return
-  //   // if (nativeEvent.offset == 0) {
-  //   //   isScrollingRef.current = false
-
-  //   //   const index = nativeEvent.position
-  //   //   if (activeIndexRef.current == index) return
-  //   //   activeIndexRef.current = index
-  //   //   setNavActiveIndex(index)
-  //   // } else if (!isScrollingRef.current) {
-  //   //   isScrollingRef.current = true
-  //   // }
-  // }, [setNavActiveIndex])
+  const activeIndexRef = useRef(viewMap[commonState.navActiveId] ?? 0)
 
   const onPageSelected = useCallback(({ nativeEvent }: PagerViewOnPageSelectedEvent) => {
-    // console.log(nativeEvent)
     activeIndexRef.current = nativeEvent.position
-    if (activeIndexRef.current != viewMap[commonState.navActiveId]) {
-      setNavActiveId(indexMap[activeIndexRef.current])
+    const navId = indexMap[activeIndexRef.current]
+    if (navId && navId != commonState.navActiveId) {
+      setNavActiveId(navId)
     }
   }, [])
 
   const onPageScrollStateChanged = useCallback(({ nativeEvent }: PageScrollStateChangedNativeEvent) => {
-    // console.log(nativeEvent)
     const idle = nativeEvent.pageScrollState == 'idle'
     if (global.lx.homePagerIdle != idle) global.lx.homePagerIdle = idle
-    // if (nativeEvent.pageScrollState != 'idle') return
-    // if (scrollPositionRef.current != commonState.navActiveIndex) {
-    //   setNavActiveIndex(scrollPositionRef.current)
-    // }
-    // if (activeIndexRef.current == -1) return
-    // if (nativeEvent.offset == 0) {
-    //   isScrollingRef.current = false
-
-    //   const index = nativeEvent.position
-    //   if (activeIndexRef.current == index) return
-    //   activeIndexRef.current = index
-    //   setNavActiveIndex(index)
-    // } else if (!isScrollingRef.current) {
-    //   isScrollingRef.current = true
-    // }
   }, [])
 
   useEffect(() => {
     const handleUpdate = (id: CommonState['navActiveId']) => {
+      if (id === 'nav_setting') return
       const index = viewMap[id]
+      if (index === undefined) return
       if (activeIndexRef.current == index) return
       activeIndexRef.current = index
       pagerViewRef.current?.setPageWithoutAnimation(index)
@@ -254,7 +195,6 @@ const Main = () => {
       if (!keys.includes('common.homePageScroll')) return
       pagerViewRef.current?.setScrollEnabled(setting['common.homePageScroll']!)
     }
-    // window.requestAnimationFrame(() => pagerViewRef.current && pagerViewRef.current.setPage(activeIndexRef.current))
     global.state_event.on('navActiveIdUpdated', handleUpdate)
     global.state_event.on('configUpdated', handleConfigUpdate)
     return () => {
@@ -263,11 +203,9 @@ const Main = () => {
     }
   }, [])
 
-
-  const component = useMemo(() => (
+  return (
     <PagerView ref={pagerViewRef}
       initialPage={activeIndexRef.current}
-      // onPageScroll={handlePageScroll}
       offscreenPageLimit={1}
       onPageSelected={onPageSelected}
       onPageScrollStateChanged={onPageScrollStateChanged}
@@ -286,28 +224,8 @@ const Main = () => {
       <View collapsable={false} key="nav_love" style={styles.pageStyle}>
         <MylistPage />
       </View>
-      <View collapsable={false} key="nav_setting" style={styles.pageStyle}>
-        <SettingPage />
-      </View>
-      {/* <View collapsable={false} key="nav_search" style={styles.pageStyle}>
-        <Search />
-      </View>
-      <View collapsable={false} key="nav_songlist" style={styles.pageStyle}>
-        <SongList />
-      </View>
-      <View collapsable={false} key="nav_top" style={styles.pageStyle}>
-        <Leaderboard />
-      </View>
-      <View collapsable={false} key="nav_love" style={styles.pageStyle}>
-        <Mylist />
-      </View>
-      <View collapsable={false} key="nav_setting" style={styles.pageStyle}>
-        <Setting />
-      </View> */}
     </PagerView>
-  ), [onPageScrollStateChanged, onPageSelected])
-
-  return component
+  )
 }
 
 const styles = createStyle({
@@ -316,11 +234,7 @@ const styles = createStyle({
     overflow: 'hidden',
   },
   pageStyle: {
-    // alignItems: 'center',
-    // padding: 20,
   },
 })
 
-
 export default Main
-

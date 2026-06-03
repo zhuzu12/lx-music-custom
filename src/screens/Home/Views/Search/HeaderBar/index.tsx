@@ -70,10 +70,15 @@ export default forwardRef<HeaderBarType, HeaderBarProps>(({ onSourceChange, onTi
 const styles = createStyle({
   searchBar: {
     flexDirection: 'row',
-    height: 38,
+    height: 42,
+    borderBottomWidth: 0,
+    borderRadius: 24,
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    marginHorizontal: 12,
+    marginVertical: 6,
+    paddingLeft: 12,
     zIndex: 2,
     paddingRight: 10,
-    borderBottomWidth: BorderWidths.normal,
   },
   selector: {
     // width: 86,

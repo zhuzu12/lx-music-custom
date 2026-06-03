@@ -52,11 +52,14 @@ const styles = createStyle({
     paddingLeft: 5,
     // backgroundColor: AppColors.primary,
     // backgroundColor: 'red',
-    borderTopLeftRadius: 6,
-    borderTopRightRadius: 6,
+    borderTopWidth: 0.5,
+    borderTopColor: 'rgba(0,0,0,0.06)',
+    zIndex: 20,
+    elevation: 20,
+    
     flexDirection: 'row',
     alignItems: 'center',
-    elevation: 10,
+    elevation: 2,
   },
   left: {
     // borderRadius: 3,

@@ -36,11 +36,10 @@ const PlayNextBtn = () => {
 
 const TogglePlayBtn = () => {
   const isPlay = useIsPlay()
-  const theme = useTheme()
 
   return (
-    <TouchableOpacity style={styles.cotrolBtn} activeOpacity={0.5} onPress={togglePlay}>
-      <Icon name={isPlay ? 'pause' : 'play'} color={theme['c-button-font']} size={BTN_SIZE} />
+    <TouchableOpacity style={[styles.cotrolBtn, styles.playBtn]} activeOpacity={0.5} onPress={togglePlay}>
+      <Icon name={isPlay ? 'pause' : 'play'} color={'#FFFFFF'} size={BTN_SIZE} />
     </TouchableOpacity>
   )
 }
@@ -70,9 +69,14 @@ const styles = createStyle({
     height: 46,
     justifyContent: 'center',
     alignItems: 'center',
-
-    // backgroundColor: '#ccc',
     shadowOpacity: 1,
     textShadowRadius: 1,
+  },
+  playBtn: {
+    backgroundColor: 'rgb(255, 94, 72)',
+    borderRadius: 23,
+    width: 40,
+    height: 40,
+    marginHorizontal: 4,
   },
 })
