@@ -1,0 +1,54 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install CocoaPods
+        run: |
+          cd ios
+          gem install cocoapods -v '~> 1.14'
+          pod install
+
+      - name: Build iOS (no-signing IPA)
+        run: |
+          cd ios
+          xcodebuild archive \
+            -workspace LxMusicMobile.xcworkspace \
+            -scheme LxMusicMobile \
+            -configuration Release \
+            -archivePath build/LxMusicMobile.xcarchive \
+            -destination "generic/platform=iOS" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcpretty
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -r ios/build/LxMusicMobile.xcarchive/Products/Applications/*.app build/ipa/Payload/
+          cd build/ipa
+          zip -r ../../LxMusicMobile.ipa Payload/
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LxMusicMobile-iOS
+          path: LxMusicMobile.ipa
+          retention-days: 30
